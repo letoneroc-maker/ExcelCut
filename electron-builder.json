@@ -1,0 +1,35 @@
+{
+  "appId": "com.expierceviz.app",
+  "productName": "ExPierceViz",
+  "directories": {
+    "output": "release-v2"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "ExPierceViz-${version}-Win-Portable.${ext}",
+    "icon": "public/icon.png"
+  },
+  "mac": {
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["x64", "arm64"]
+      }
+    ],
+    "artifactName": "ExPierceViz-${version}-Mac.${ext}",
+    "icon": "public/icon.png",
+    "category": "public.app-category.productivity"
+  },
+  "portable": {
+    "artifactName": "ExPierceViz-${version}-Win-Portable.${ext}"
+  }
+}

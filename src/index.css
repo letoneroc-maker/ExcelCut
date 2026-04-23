@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette - Indigo primary */
+    --background: 220 20% 98%;
+    --foreground: 224 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 40% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 40% 10%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 239 84% 95%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 224 40% 10%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 239 84% 97%;
+    --accent-foreground: 239 84% 50%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 91%;
+    --input: 220 14% 91%;
+    --ring: 239 84% 67%;
+    --radius: 0.625rem;
+
+    /* Semantic colors */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Field type colors */
+    --field-text: 239 84% 67%;
+    --field-number: 160 84% 39%;
+    --field-date: 38 92% 50%;
+    --field-bool: 280 68% 60%;
+
+    /* Surface layers */
+    --surface: 220 20% 98%;
+    --surface-raised: 0 0% 100%;
+    --surface-overlay: 0 0% 100%;
+
+    /* Shadows */
+    --shadow-elegant: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 4px 12px -2px rgb(0 0 0 / 0.06);
+    --shadow-dropdown: 0 4px 24px -4px rgb(0 0 0 / 0.1), 0 2px 8px -2px rgb(0 0 0 / 0.06);
+    --shadow-glow: 0 0 24px hsl(239 84% 67% / 0.15);
+    --shadow-drag: 0 12px 36px -8px rgb(0 0 0 / 0.16), 0 0 0 1px hsl(239 84% 67% / 0.2);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(239, 84%, 67%), hsl(260, 80%, 60%));
+    --gradient-surface: linear-gradient(180deg, hsl(220, 20%, 99%), hsl(220, 20%, 97%));
+    --gradient-accent: linear-gradient(135deg, hsl(239, 84%, 67%), hsl(200, 90%, 55%));
+
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.2);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.35);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: hsl(var(--surface-raised));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
+  }
+
+  .drag-ghost {
+    box-shadow: var(--shadow-drag);
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+
+  .drop-zone-active {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary-muted));
+    box-shadow: var(--shadow-glow);
+  }
+
+  .field-chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium cursor-grab active:cursor-grabbing;
+    transition: var(--transition-fast);
+  }
+  .field-chip:hover {
+    box-shadow: var(--shadow-elegant);
+    transform: translateY(-1px);
+  }
+
+  .tab-active {
+    color: hsl(var(--primary));
+    position: relative;
+  }
+  .tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    border-radius: 1px;
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary-gradient {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 2px 8px hsl(239 84% 67% / 0.3);
+    transition: var(--transition-smooth);
+  }
+  .btn-primary-gradient:hover {
+    box-shadow: 0 4px 16px hsl(239 84% 67% / 0.4);
+    transform: translateY(-1px);
+  }
+
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
