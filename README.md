@@ -71,7 +71,7 @@ ExPierceViz is a powerful Excel data visualization tool that helps you quickly u
 
 点击下载 / Click to Download：
 
-**ExPierceViz-1.0.0-Win-Portable.exe** (约 79MB / ~79MB)
+**[ExPierceViz-1.0.0-Win-Portable.exe](https://github.com/letoneroc-maker/ExcelCut/blob/main/releases/ExPierceViz-1.0.0-Win-Portable.exe)** (约 79MB / ~79MB)
 
 > 💡 便携版，无需安装，双击即可运行
 
@@ -140,3 +140,4 @@ MIT License - 详见 [LICENSE](LICENSE) 文件
 ---
 
 **🤖 Generated with [Qoder](https://qoder.com)**
+**🪄 LLM with [MinMax2.7](https://minimax.io)**
